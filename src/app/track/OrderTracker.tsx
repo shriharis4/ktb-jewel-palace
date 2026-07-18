@@ -83,19 +83,19 @@ export default function OrderTracker() {
   return (
     <div>
       {/* Search Form */}
-      <form onSubmit={handleSearch} className="mb-8">
+      <form onSubmit={handleSearch} className="mb-6 sm:mb-8">
         <div className="flex gap-2">
           <input
             type="text"
             value={orderId}
             onChange={(e) => setOrderId(e.target.value)}
             placeholder="Enter Order ID (e.g., KTB-2024-001)"
-            className="flex-1 px-4 py-3 border border-warm-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-gold-300 focus:border-gold-400 outline-none"
+            className="flex-1 px-3 sm:px-4 py-2.5 sm:py-3 border border-warm-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-gold-300 focus:border-gold-400 outline-none"
           />
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-3 bg-gold-600 hover:bg-gold-700 disabled:bg-gold-300 text-white font-medium rounded-lg transition-colors flex items-center gap-2"
+            className="px-4 sm:px-6 py-2.5 sm:py-3 bg-gold-600 hover:bg-gold-700 disabled:bg-gold-300 text-white font-medium rounded-lg transition-colors flex items-center gap-2"
           >
             <Search size={16} />
             <span className="hidden sm:inline">{loading ? "Searching..." : "Track"}</span>
@@ -131,17 +131,17 @@ export default function OrderTracker() {
       {result && (
         <div className="bg-white rounded-xl border border-warm-gray-100 overflow-hidden">
           {/* Order Header */}
-          <div className="p-5 border-b border-warm-gray-100 bg-warm-gray-50">
+          <div className="p-4 sm:p-5 border-b border-warm-gray-100 bg-warm-gray-50">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <h3 className="font-semibold text-warm-gray-800">{result.orderId}</h3>
+                <h3 className="font-semibold text-warm-gray-800 text-sm sm:text-base">{result.orderId}</h3>
                 <p className="text-xs text-warm-gray-500">
                   {result.type === "custom" && "Custom Order"}
                   {result.type === "repair" && "Repair"}
                   {result.type === "purchase" && "Purchase"} • {result.customerName}
                 </p>
               </div>
-              <div className={cn("flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold", 
+              <div className={cn("flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold", 
                 result.status === "ready" || result.status === "delivered" ? "bg-green-100 text-green-700" : "bg-gold-100 text-gold-800"
               )}>
                 {(() => { const cfg = STATUS_CONFIG[result.status]; return <><cfg.Icon size={14} /> {cfg.label}</>; })()}
@@ -150,7 +150,7 @@ export default function OrderTracker() {
           </div>
 
           {/* Status Timeline */}
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             <h4 className="text-sm font-semibold text-warm-gray-700 mb-4">Status Timeline</h4>
             <div className="relative">
               {ALL_STATUSES.map((status, index) => {
@@ -160,22 +160,22 @@ export default function OrderTracker() {
                 const cfg = STATUS_CONFIG[status];
 
                 return (
-                  <div key={status} className="flex gap-4 pb-6 last:pb-0 relative">
+                  <div key={status} className="flex gap-3 sm:gap-4 pb-5 sm:pb-6 last:pb-0 relative">
                     {/* Line */}
                     {index < ALL_STATUSES.length - 1 && (
                       <div className={cn(
-                        "absolute left-[15px] top-8 w-0.5 h-[calc(100%-20px)]",
+                        "absolute left-[13px] sm:left-[15px] top-8 w-0.5 h-[calc(100%-20px)]",
                         isCompleted ? "bg-gold-400" : "bg-warm-gray-200"
                       )} />
                     )}
 
                     {/* Dot */}
                     <div className={cn(
-                      "w-8 h-8 rounded-full flex items-center justify-center shrink-0 z-10",
+                      "w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center shrink-0 z-10",
                       isCompleted ? "bg-gold-100" : "bg-warm-gray-100",
                       isCurrent && "ring-2 ring-gold-400"
                     )}>
-                      <cfg.Icon size={14} className={isCompleted ? cfg.color : "text-warm-gray-400"} />
+                      <cfg.Icon size={13} className={isCompleted ? cfg.color : "text-warm-gray-400"} />
                     </div>
 
                     {/* Content */}
@@ -209,7 +209,7 @@ export default function OrderTracker() {
           </div>
 
           {/* Help Footer */}
-          <div className="p-4 bg-warm-gray-50 border-t border-warm-gray-100 text-center">
+          <div className="p-3.5 sm:p-4 bg-warm-gray-50 border-t border-warm-gray-100 text-center">
             <p className="text-xs text-warm-gray-500 mb-2">
               Questions about your order?
             </p>
@@ -227,7 +227,7 @@ export default function OrderTracker() {
 
       {/* Info Box */}
       {!result && !notFound && (
-        <div className="bg-gold-50 rounded-xl border border-gold-100 p-5">
+        <div className="bg-gold-50 rounded-xl border border-gold-100 p-4 sm:p-5">
           <h3 className="font-display text-base font-semibold text-warm-gray-800 mb-2">
             How it works
           </h3>

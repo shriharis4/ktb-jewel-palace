@@ -23,7 +23,7 @@ export default function TestimonialCard({
     .slice(0, 2);
 
   return (
-    <div className="bg-white rounded-xl border border-warm-gray-100 p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
+    <div className="bg-white rounded-xl border border-warm-gray-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition-shadow duration-300">
       {/* Header */}
       <div className="flex items-start gap-3 mb-3">
         {/* Avatar */}

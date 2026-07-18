@@ -15,15 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/track`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.4 },
   ];
 
-  // In production, fetch product slugs from Sanity:
-  // const products = await client.fetch(`*[_type == "product"]{ "slug": slug.current }`);
-  // const productPages = products.map(p => ({
-  //   url: `${baseUrl}/collections/${p.slug}`,
-  //   lastModified: new Date(),
-  //   changeFrequency: 'weekly' as const,
-  //   priority: 0.7,
-  // }));
-
   // Demo product pages
   const demoProductSlugs = [
     "lakshmi-gold-necklace",

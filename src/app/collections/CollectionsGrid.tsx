@@ -78,19 +78,19 @@ export default function CollectionsGrid({ products }: CollectionsGridProps) {
   return (
     <div>
       {/* Filter Bar */}
-      <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
+      <div className="flex items-center justify-between mb-4 sm:mb-6 gap-3 flex-wrap">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="lg:hidden flex items-center gap-2 px-4 py-2 border border-warm-gray-200 rounded-lg text-sm font-medium text-warm-gray-700 hover:bg-warm-gray-50 transition-colors"
+            className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 border border-warm-gray-200 rounded-lg text-xs sm:text-sm font-medium text-warm-gray-700 hover:bg-warm-gray-50 transition-colors"
           >
-            <Filter size={16} />
+            <Filter size={14} />
             Filters
             {hasActiveFilters && (
-              <span className="w-2 h-2 bg-gold-500 rounded-full" />
+              <span className="w-1.5 h-1.5 bg-gold-500 rounded-full" />
             )}
           </button>
-          <p className="text-sm text-warm-gray-500">
+          <p className="text-xs sm:text-sm text-warm-gray-500">
             {filteredProducts.length} piece{filteredProducts.length !== 1 ? "s" : ""}
           </p>
         </div>
@@ -99,14 +99,14 @@ export default function CollectionsGrid({ products }: CollectionsGridProps) {
         <select
           value={sortBy}
           onChange={(e) => updateFilter("sort", e.target.value)}
-          className="px-3 py-2 border border-warm-gray-200 rounded-lg text-sm bg-white text-warm-gray-700 focus:ring-2 focus:ring-gold-300 outline-none"
+          className="px-2.5 py-1.5 sm:px-3 sm:py-2 border border-warm-gray-200 rounded-lg text-xs sm:text-sm bg-white text-warm-gray-700 focus:ring-2 focus:ring-gold-300 outline-none"
         >
           <option value="newest">Newest First</option>
           <option value="name">A to Z</option>
         </select>
       </div>
 
-      <div className="flex gap-6">
+      <div className="flex gap-4 sm:gap-6">
         {/* Sidebar Filters (Desktop always, Mobile toggle) */}
         <aside
           className={cn(
@@ -224,7 +224,7 @@ export default function CollectionsGrid({ products }: CollectionsGridProps) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-5">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.slug}

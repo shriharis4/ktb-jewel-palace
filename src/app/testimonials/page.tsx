@@ -33,19 +33,19 @@ export default function TestimonialsPage() {
     <>
       <Header />
       <main className="min-h-screen bg-ivory pb-16 lg:pb-0">
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14">
           {/* Header */}
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold-50 rounded-full mb-4">
+          <div className="text-center mb-8 sm:mb-10">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-gold-50 rounded-full mb-3 sm:mb-4">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-gold-500">★</span>
+                  <span key={i} className="text-gold-500 text-sm">★</span>
                 ))}
               </div>
-              <span className="text-sm font-semibold text-gold-800">
+              <span className="text-xs sm:text-sm font-semibold text-gold-800">
                 {BUSINESS_INFO.googleRating}/5
               </span>
-              <span className="text-xs text-warm-gray-500">
+              <span className="text-[11px] sm:text-xs text-warm-gray-500">
                 ({BUSINESS_INFO.reviewCount} reviews on Google)
               </span>
             </div>
@@ -56,7 +56,7 @@ export default function TestimonialsPage() {
           </div>
 
           {/* Testimonials Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             {TESTIMONIALS.map((testimonial, index) => (
               <TestimonialCard
                 key={index}
@@ -70,8 +70,8 @@ export default function TestimonialsPage() {
           </div>
 
           {/* CTA */}
-          <div className="text-center mt-12 p-8 bg-gold-50 rounded-xl border border-gold-100">
-            <h3 className="font-display text-xl font-semibold text-warm-gray-800 mb-2">
+          <div className="text-center mt-8 sm:mt-12 p-5 sm:p-8 bg-gold-50 rounded-xl border border-gold-100">
+            <h3 className="font-display text-lg sm:text-xl font-semibold text-warm-gray-800 mb-2">
               Join Our Happy Family
             </h3>
             <p className="text-sm text-warm-gray-600 mb-4">
@@ -81,7 +81,7 @@ export default function TestimonialsPage() {
               href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent("Hi! I saw your reviews online and would like to visit your showroom.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 bg-gold-600 hover:bg-gold-700 text-white font-medium rounded-full transition-colors text-sm"
+              className="inline-flex items-center px-5 sm:px-6 py-2.5 sm:py-3 bg-gold-600 hover:bg-gold-700 text-white font-medium rounded-full transition-colors text-xs sm:text-sm"
             >
               Visit Us Today →
             </a>

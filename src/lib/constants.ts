@@ -60,8 +60,6 @@ export const PURITY_OPTIONS = [
   { label: "Silver 925", value: "silver-925" },
 ] as const;
 
-export const GOLD_RATE_API_URL = "https://drhint.com/api/public/hooks/gold-rates";
-
 export const TRUST_BADGES = [
   { title: "BIS Hallmark Certified", description: "Every piece certified for purity", icon: "shield-check" },
   { title: "4.9★ Google Rating", description: "Trusted by 2000+ customers", icon: "star" },
@@ -79,7 +77,7 @@ export const ORDER_STATUSES = [
 ] as const;
 
 export const PLACEHOLDER_IMAGES = {
-  herobridal: "https://images.unsplash.com/photo-1610117238813-904345076a67?w=1920&q=80",
+  herobridal: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=1920&q=80",
   heroBridePortrait: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1920&q=80",
   goldNecklace: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&q=80",
   templeNecklace: "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?w=800&q=80",

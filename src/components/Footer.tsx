@@ -6,17 +6,17 @@ export default function Footer() {
   return (
     <footer className="bg-warm-gray-900 text-warm-gray-300">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <h3 className="font-display text-2xl font-bold text-white mb-2">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-2">
               KTB Jewel Palace
             </h3>
-            <p className="text-gold-400 text-sm font-medium mb-4">
+            <p className="text-gold-400 text-sm font-medium mb-3 sm:mb-4">
               Raichur&apos;s Most Trusted Jeweller
             </p>
-            <p className="text-sm text-warm-gray-400 leading-relaxed mb-4">
+            <p className="text-sm text-warm-gray-400 leading-relaxed mb-3 sm:mb-4">
               Gold, Diamond & Silver Jewellery. Traditional, Modern & Dubai-style designs.
               BIS Hallmark Certified. Trusted by 2000+ families.
             </p>
@@ -34,10 +34,10 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+            <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-3 sm:mb-4">
               Quick Links
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2 sm:space-y-2.5">
               {NAVIGATION_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -61,10 +61,10 @@ export default function Footer() {
 
           {/* Categories */}
           <div>
-            <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+            <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-3 sm:mb-4">
               Collections
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2 sm:space-y-2.5">
               {CATEGORIES.map((cat) => (
                 <li key={cat.slug}>
                   <Link
@@ -80,10 +80,10 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+            <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-3 sm:mb-4">
               Visit Us
             </h4>
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <div className="flex gap-3">
                 <MapPin size={18} className="text-gold-400 shrink-0 mt-0.5" />
                 <p className="text-sm text-warm-gray-400 leading-relaxed">
@@ -126,8 +126,8 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-warm-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs text-warm-gray-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <p className="text-xs text-warm-gray-500 text-center">
             © {new Date().getFullYear()} KTB Jewel Palace, Raichur. All rights reserved.
           </p>
           <div className="flex gap-4">

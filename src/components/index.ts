@@ -10,3 +10,4 @@ export { default as EnquiryForm } from "./EnquiryForm";
 export { default as HeroBanner } from "./HeroBanner";
 export { default as TrustStrip } from "./TrustStrip";
 export { default as SectionHeading } from "./SectionHeading";
+export { default as ShareButton } from "./ShareButton";

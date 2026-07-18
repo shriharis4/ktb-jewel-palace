@@ -90,16 +90,16 @@ export default function SchemesPage() {
       <Header />
       <main className="min-h-screen bg-ivory pb-16 lg:pb-0">
         {/* Hero Section */}
-        <section className="bg-gradient-to-b from-gold-50 to-ivory py-12 lg:py-16">
+        <section className="bg-gradient-to-b from-gold-50 to-ivory py-8 sm:py-12 lg:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="font-display text-3xl lg:text-5xl font-bold text-warm-gray-900 mb-4">
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-5xl font-bold text-warm-gray-900 mb-3 sm:mb-4">
               Gold Savings Schemes
             </h1>
-            <p className="text-lg text-warm-gray-600 mb-6 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-lg text-warm-gray-600 mb-5 sm:mb-6 max-w-2xl mx-auto">
               Save a little every month, buy the jewellery of your dreams at maturity.
               Transparent terms. No hidden charges. Your money, your choice.
             </p>
-            <div className="flex items-center justify-center gap-6 text-sm text-warm-gray-600 flex-wrap">
+            <div className="flex items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-warm-gray-600 flex-wrap">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck size={16} className="text-green-600" /> No lock-in
               </span>
@@ -117,16 +117,16 @@ export default function SchemesPage() {
         </section>
 
         {/* Scheme Tiers */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14">
           <SectionHeading
             title="Choose Your Plan"
             subtitle="Start with as little as ₹1,000/month"
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {SCHEMES.map((scheme, index) => (
               <div
                 key={scheme.name}
-                className={`relative rounded-xl border p-6 ${
+                className={`relative rounded-xl border p-5 sm:p-6 ${
                   index === 1
                     ? "border-gold-400 bg-white shadow-lg ring-1 ring-gold-200"
                     : "border-warm-gray-200 bg-white"
@@ -137,11 +137,11 @@ export default function SchemesPage() {
                     Most Popular
                   </span>
                 )}
-                <h3 className="font-display text-lg font-semibold text-warm-gray-800 mb-2">
+                <h3 className="font-display text-base sm:text-lg font-semibold text-warm-gray-800 mb-2">
                   {scheme.name}
                 </h3>
-                <div className="mb-4">
-                  <span className="text-3xl font-bold text-gold-700">
+                <div className="mb-3 sm:mb-4">
+                  <span className="text-2xl sm:text-3xl font-bold text-gold-700">
                     ₹{scheme.monthlyAmount.toLocaleString("en-IN")}
                   </span>
                   <span className="text-sm text-warm-gray-500">/month</span>
@@ -150,7 +150,7 @@ export default function SchemesPage() {
                   {scheme.tenure} months • Total paid: ₹{(scheme.monthlyAmount * scheme.tenure).toLocaleString("en-IN")} • 
                   Value received: ₹{(scheme.monthlyAmount * (scheme.tenure + 1)).toLocaleString("en-IN")}
                 </p>
-                <ul className="space-y-2 mb-6">
+                <ul className="space-y-2 mb-5 sm:mb-6">
                   {scheme.benefits.map((benefit, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-warm-gray-600">
                       <span className="text-gold-500 mt-0.5">✓</span>
@@ -162,7 +162,7 @@ export default function SchemesPage() {
                   href={`https://wa.me/918123535300?text=${encodeURIComponent(`Hi, I'm interested in the "${scheme.name}" gold savings scheme. Please share more details.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full text-center py-3 bg-gold-600 hover:bg-gold-700 text-white font-medium rounded-lg transition-colors text-sm"
+                  className="block w-full text-center py-2.5 sm:py-3 bg-gold-600 hover:bg-gold-700 text-white font-medium rounded-lg transition-colors text-sm"
                 >
                   Start This Scheme →
                 </a>
@@ -175,7 +175,7 @@ export default function SchemesPage() {
         </section>
 
         {/* Calculator */}
-        <section className="bg-warm-gray-50 py-10 lg:py-14">
+        <section className="bg-warm-gray-50 py-8 sm:py-10 lg:py-14">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading
               title="Savings Calculator"
@@ -186,18 +186,18 @@ export default function SchemesPage() {
         </section>
 
         {/* FAQ */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+        <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-14">
           <SectionHeading
             title="Frequently Asked Questions"
             subtitle="Transparency is our promise. Here's everything you need to know."
           />
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {FAQ.map((item, index) => (
               <details
                 key={index}
                 className="group bg-white rounded-xl border border-warm-gray-100 overflow-hidden"
               >
-                <summary className="flex items-center justify-between p-4 lg:p-5 cursor-pointer hover:bg-gold-50 transition-colors">
+                <summary className="flex items-center justify-between p-3.5 sm:p-4 lg:p-5 cursor-pointer hover:bg-gold-50 transition-colors">
                   <h3 className="text-sm font-medium text-warm-gray-800 pr-4">
                     {item.question}
                   </h3>
@@ -205,7 +205,7 @@ export default function SchemesPage() {
                     +
                   </span>
                 </summary>
-                <div className="px-4 lg:px-5 pb-4 lg:pb-5">
+                <div className="px-3.5 sm:px-4 lg:px-5 pb-3.5 sm:pb-4 lg:pb-5">
                   <p className="text-sm text-warm-gray-600 leading-relaxed">
                     {item.answer}
                   </p>

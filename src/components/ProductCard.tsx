@@ -49,7 +49,7 @@ export default function ProductCard({
       </Link>
 
       {/* Info */}
-      <div className="p-4">
+      <div className="p-2.5 sm:p-4">
         {/* Category tag */}
         <span className="text-[10px] font-semibold uppercase tracking-wider text-gold-700 bg-gold-50 px-2 py-0.5 rounded-full">
           {category}

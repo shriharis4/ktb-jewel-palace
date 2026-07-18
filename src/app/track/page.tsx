@@ -16,12 +16,12 @@ export default function TrackPage() {
     <>
       <Header />
       <main className="min-h-screen bg-ivory pb-16 lg:pb-0">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-          <div className="text-center mb-8">
-            <h1 className="font-display text-3xl lg:text-4xl font-bold text-warm-gray-900 mb-3">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-16">
+          <div className="text-center mb-6 sm:mb-8">
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-warm-gray-900 mb-2 sm:mb-3">
               Track Your Order
             </h1>
-            <p className="text-warm-gray-600 max-w-md mx-auto">
+            <p className="text-sm sm:text-base text-warm-gray-600 max-w-md mx-auto">
               Enter the Order ID provided at the time of placing your custom order or repair request.
             </p>
           </div>

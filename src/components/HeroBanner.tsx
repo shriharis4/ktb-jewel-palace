@@ -40,7 +40,7 @@ export default function HeroBanner({ slides }: HeroBannerProps) {
 
   return (
     <section
-      className="relative w-full h-[50vh] sm:h-[60vh] lg:h-[70vh] overflow-hidden"
+      className="relative w-full h-[38vw] min-h-[190px] max-h-[280px] sm:h-[45vh] sm:max-h-none lg:h-[70vh] overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-roledescription="carousel"
@@ -65,6 +65,7 @@ export default function HeroBanner({ slides }: HeroBannerProps) {
             fill
             className="object-cover"
             priority={index === 0}
+            loading={index === 0 ? "eager" : "lazy"}
             sizes="100vw"
           />
 
@@ -73,20 +74,20 @@ export default function HeroBanner({ slides }: HeroBannerProps) {
 
           {/* Content */}
           <div className="absolute inset-0 flex items-center">
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
-              <div className="max-w-lg">
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 leading-tight">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full">
+              <div className="max-w-[85%] sm:max-w-lg">
+                <h2 className="font-display text-base sm:text-3xl lg:text-5xl font-bold text-white mb-1 sm:mb-3 leading-tight line-clamp-2">
                   {slide.title}
                 </h2>
                 {slide.subtitle && (
-                  <p className="text-base sm:text-lg text-warm-gray-200 mb-6">
+                  <p className="hidden sm:block text-base lg:text-lg text-warm-gray-200 mb-6">
                     {slide.subtitle}
                   </p>
                 )}
                 {slide.ctaText && slide.ctaLink && (
                   <Link
                     href={slide.ctaLink}
-                    className="inline-flex items-center px-6 py-3 bg-gold-600 hover:bg-gold-700 text-white font-medium rounded-full transition-colors text-sm"
+                    className="inline-flex items-center px-3 sm:px-6 py-1.5 sm:py-3 bg-gold-600 hover:bg-gold-700 text-white font-medium rounded-full transition-colors text-[11px] sm:text-sm"
                   >
                     {slide.ctaText}
                   </Link>
@@ -102,31 +103,33 @@ export default function HeroBanner({ slides }: HeroBannerProps) {
         <>
           <button
             onClick={prev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 bg-white/20 backdrop-blur-sm hover:bg-white/40 rounded-full transition-colors"
+            className="absolute left-1.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 p-1 sm:p-2 bg-white/20 backdrop-blur-sm hover:bg-white/40 rounded-full transition-colors"
             aria-label="Previous slide"
           >
-            <ChevronLeft size={20} className="text-white" />
+            <ChevronLeft size={14} className="sm:hidden text-white" />
+            <ChevronLeft size={20} className="hidden sm:block text-white" />
           </button>
           <button
             onClick={next}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 bg-white/20 backdrop-blur-sm hover:bg-white/40 rounded-full transition-colors"
+            className="absolute right-1.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 p-1 sm:p-2 bg-white/20 backdrop-blur-sm hover:bg-white/40 rounded-full transition-colors"
             aria-label="Next slide"
           >
-            <ChevronRight size={20} className="text-white" />
+            <ChevronRight size={14} className="sm:hidden text-white" />
+            <ChevronRight size={20} className="hidden sm:block text-white" />
           </button>
         </>
       )}
 
       {/* Dots */}
       {slides.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+        <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-1.5 sm:gap-2">
           {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrent(index)}
               className={cn(
-                "w-2 h-2 rounded-full transition-all duration-300",
-                index === current ? "w-6 bg-gold-400" : "bg-white/50 hover:bg-white/80"
+                "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-all duration-300",
+                index === current ? "w-5 sm:w-6 bg-gold-400" : "bg-white/50 hover:bg-white/80"
               )}
               aria-label={`Go to slide ${index + 1}`}
             />

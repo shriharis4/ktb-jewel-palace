@@ -1,11 +1,13 @@
-import type { SanityImageSource } from "@sanity/image-url";
+// Demo data types for KTB Jewel Palace.
+// This is a static demo site — `images` are plain URL strings rather than
+// a CMS image reference type.
 
 export interface Product {
   _id: string;
   _type: "product";
   name: string;
   slug: { current: string };
-  images: SanityImageSource[];
+  images: string[];
   category: Category;
   subcategory?: string;
   weight?: string;
@@ -27,7 +29,7 @@ export interface Category {
   slug: { current: string };
   icon?: string;
   description?: string;
-  image?: SanityImageSource;
+  image?: string;
   displayOrder: number;
   productCount?: number;
 }
@@ -37,7 +39,7 @@ export interface Banner {
   _type: "banner";
   title: string;
   subtitle?: string;
-  image: SanityImageSource;
+  image: string;
   ctaText?: string;
   ctaLink?: string;
   isActive: boolean;
@@ -127,7 +129,7 @@ export interface Enquiry {
 export interface InstagramPost {
   _id: string;
   _type: "instagramPost";
-  image: SanityImageSource;
+  image: string;
   caption?: string;
   link?: string;
   displayOrder: number;
@@ -153,37 +155,4 @@ export interface SiteSettings {
   };
   metaDescription?: string;
   announcementBar?: string;
-}
-
-export interface GoldRateApiResponse {
-  spotUsdPerOz: number;
-  pkrPerUsd: number;
-  inrPerUsd: number;
-  perGram24kPkr: number;
-  perTola24kPkr: number;
-  perGram24kInr: number;
-  per10gram24kInr: number;
-  fetchedAt: string;
-}
-
-export interface NotificationPayload {
-  orderId: string;
-  customerPhone: string;
-  customerName: string;
-  newStatus: OrderStatusKey;
-  previousStatus?: OrderStatusKey;
-  note?: string;
-  timestamp: string;
-}
-
-/**
- * Interface for pluggable notification providers
- * (WhatsApp/SMS provider to be connected later)
- */
-export interface NotificationProvider {
-  sendMessage(
-    phone: string,
-    template: string,
-    params: Record<string, string>
-  ): Promise<{ success: boolean; messageId?: string; error?: string }>;
 }

@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { validateIndianPhone } from "@/lib/utils";
 
+/**
+ * Demo enquiry endpoint.
+ *
+ * This is a self-contained demo — submissions are validated and logged
+ * to the server console only. No database or email provider is connected.
+ * To wire this up to a real backend, persist `body` to your data store
+ * and/or send a notification (email/WhatsApp/SMS) from here.
+ */
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -21,30 +29,6 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-
-    // In production: save to Sanity
-    // const writeClient = createClient({ ...config, token: process.env.SANITY_API_TOKEN });
-    // await writeClient.create({
-    //   _type: 'enquiry',
-    //   name, phone, email, category, message,
-    //   createdAt: new Date().toISOString(),
-    //   isRead: false,
-    // });
-
-    // In production: send email via Resend
-    // if (process.env.RESEND_API_KEY) {
-    //   const resend = new Resend(process.env.RESEND_API_KEY);
-    //   await resend.emails.send({
-    //     from: 'KTB Jewel Palace <noreply@ktbjewelpalace.com>',
-    //     to: ['info@ktbjewelpalace.com'],
-    //     subject: `New Enquiry from ${name} — ${category || 'General'}`,
-    //     html: `<p><strong>Name:</strong> ${name}</p>
-    //            <p><strong>Phone:</strong> ${phone}</p>
-    //            <p><strong>Email:</strong> ${email || 'Not provided'}</p>
-    //            <p><strong>Category:</strong> ${category || 'General'}</p>
-    //            <p><strong>Message:</strong> ${message}</p>`,
-    //   });
-    // }
 
     console.log("[Enquiry Received]", { name, phone, email, category, message });
 

@@ -18,19 +18,19 @@ export default function ContactPage() {
     <>
       <Header />
       <main className="min-h-screen bg-ivory pb-16 lg:pb-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-          <h1 className="font-display text-3xl lg:text-4xl font-bold text-warm-gray-900 mb-2 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-warm-gray-900 mb-2 text-center">
             Visit Our Showroom
           </h1>
-          <p className="text-center text-warm-gray-500 mb-10 max-w-lg mx-auto">
+          <p className="text-center text-sm sm:text-base text-warm-gray-500 mb-6 sm:mb-10 max-w-lg mx-auto">
             We&apos;d love to welcome you. Walk in anytime during business hours or reach out via phone/WhatsApp.
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
             {/* Left: Map + Info */}
             <div>
               {/* Map */}
-              <div className="rounded-xl overflow-hidden h-[300px] bg-warm-gray-100 mb-6">
+              <div className="rounded-xl overflow-hidden h-[220px] sm:h-[300px] bg-warm-gray-100 mb-4 sm:mb-6">
                 <iframe
                   src={BUSINESS_INFO.mapEmbedUrl}
                   width="100%"
@@ -44,9 +44,9 @@ export default function ContactPage() {
               </div>
 
               {/* Contact Cards */}
-              <div className="space-y-4">
-                <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-warm-gray-100">
-                  <div className="w-10 h-10 bg-gold-100 rounded-full flex items-center justify-center shrink-0">
+              <div className="space-y-3 sm:space-y-4">
+                <div className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-white rounded-xl border border-warm-gray-100">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-gold-100 rounded-full flex items-center justify-center shrink-0">
                     <MapPin size={18} className="text-gold-700" />
                   </div>
                   <div>
@@ -58,8 +58,8 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-warm-gray-100">
-                  <div className="w-10 h-10 bg-gold-100 rounded-full flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-white rounded-xl border border-warm-gray-100">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-gold-100 rounded-full flex items-center justify-center shrink-0">
                     <Phone size={18} className="text-gold-700" />
                   </div>
                   <div>
@@ -70,8 +70,8 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-4 bg-white rounded-xl border border-warm-gray-100">
-                  <div className="w-10 h-10 bg-gold-100 rounded-full flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-white rounded-xl border border-warm-gray-100">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-gold-100 rounded-full flex items-center justify-center shrink-0">
                     <Clock size={18} className="text-gold-700" />
                   </div>
                   <div>
@@ -87,31 +87,31 @@ export default function ContactPage() {
                 </div>
 
                 {/* Quick Action Buttons */}
-                <div className="grid grid-cols-3 gap-3 pt-2">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2">
                   <a
                     href={`tel:${BUSINESS_INFO.phone}`}
-                    className="flex flex-col items-center gap-1.5 p-3 bg-gold-50 rounded-xl hover:bg-gold-100 transition-colors"
+                    className="flex flex-col items-center gap-1.5 p-2.5 sm:p-3 bg-gold-50 rounded-xl hover:bg-gold-100 transition-colors"
                   >
-                    <Phone size={20} className="text-gold-700" />
-                    <span className="text-xs font-medium text-gold-800">Call</span>
+                    <Phone size={18} className="text-gold-700" />
+                    <span className="text-[11px] sm:text-xs font-medium text-gold-800">Call</span>
                   </a>
                   <a
                     href={`https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent("Hi, I'd like to visit KTB Jewel Palace. Are you open right now?")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-1.5 p-3 bg-green-50 rounded-xl hover:bg-green-100 transition-colors"
+                    className="flex flex-col items-center gap-1.5 p-2.5 sm:p-3 bg-green-50 rounded-xl hover:bg-green-100 transition-colors"
                   >
-                    <MessageCircle size={20} className="text-green-600" />
-                    <span className="text-xs font-medium text-green-700">WhatsApp</span>
+                    <MessageCircle size={18} className="text-green-600" />
+                    <span className="text-[11px] sm:text-xs font-medium text-green-700">WhatsApp</span>
                   </a>
                   <a
                     href="https://www.google.com/maps/dir//KTB+Jewel+Palace,+Station+Road,+Raichur"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center gap-1.5 p-3 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors"
+                    className="flex flex-col items-center gap-1.5 p-2.5 sm:p-3 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors"
                   >
-                    <Navigation size={20} className="text-blue-600" />
-                    <span className="text-xs font-medium text-blue-700">Directions</span>
+                    <Navigation size={18} className="text-blue-600" />
+                    <span className="text-[11px] sm:text-xs font-medium text-blue-700">Directions</span>
                   </a>
                 </div>
               </div>
@@ -119,11 +119,11 @@ export default function ContactPage() {
 
             {/* Right: Enquiry Form */}
             <div>
-              <div className="bg-white rounded-xl border border-warm-gray-100 p-6 lg:p-8">
-                <h2 className="font-display text-xl font-semibold text-warm-gray-800 mb-2">
+              <div className="bg-white rounded-xl border border-warm-gray-100 p-4 sm:p-6 lg:p-8">
+                <h2 className="font-display text-lg sm:text-xl font-semibold text-warm-gray-800 mb-2">
                   Send Us a Message
                 </h2>
-                <p className="text-sm text-warm-gray-500 mb-6">
+                <p className="text-sm text-warm-gray-500 mb-5 sm:mb-6">
                   We&apos;ll respond within 2 hours during business hours.
                 </p>
                 <EnquiryForm />
