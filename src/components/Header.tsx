@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X, Phone, MapPin } from "lucide-react";
 import { NAVIGATION_LINKS, BUSINESS_INFO, CATEGORIES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import RateBadge from "./RateBadge";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -79,6 +80,7 @@ export default function Header() {
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3">
+              <RateBadge />
               <a
                 href={`tel:${BUSINESS_INFO.phone}`}
                 className="flex items-center gap-1.5 text-sm text-warm-gray-600 hover:text-gold-700 transition-colors"
@@ -96,14 +98,17 @@ export default function Header() {
               </a>
             </div>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-1.5 text-warm-gray-700 hover:text-gold-700 transition-colors"
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+            {/* Mobile Rate Badge + Menu Button */}
+            <div className="lg:hidden flex items-center gap-2">
+              <RateBadge />
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-1.5 text-warm-gray-700 hover:text-gold-700 transition-colors"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              >
+                {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </div>
           </div>
         </div>
 

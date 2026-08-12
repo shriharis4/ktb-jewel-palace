@@ -54,7 +54,7 @@ export interface GoldRate {
   gold22k: number;
   gold18k?: number;
   silver: number;
-  source: "api" | "manual";
+  source: "sheet" | "manual";
   lastUpdated: string;
 }
 
@@ -85,32 +85,6 @@ export interface Scheme {
 export interface SchemeQA {
   question: string;
   answer: string;
-}
-
-export interface Order {
-  _id: string;
-  _type: "order";
-  orderId: string;
-  customerName: string;
-  phone: string;
-  type: "custom" | "repair" | "purchase";
-  status: OrderStatusKey;
-  statusHistory: OrderStatusEntry[];
-  notes?: string;
-  createdAt: string;
-}
-
-export type OrderStatusKey =
-  | "received"
-  | "in-progress"
-  | "quality-check"
-  | "ready"
-  | "delivered";
-
-export interface OrderStatusEntry {
-  status: OrderStatusKey;
-  timestamp: string;
-  note?: string;
 }
 
 export interface Enquiry {

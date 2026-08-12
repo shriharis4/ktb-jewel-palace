@@ -5,8 +5,7 @@ interface RateWidgetProps {
   gold22k: number;
   silver: number;
   date: string;
-  source?: "api" | "manual";
-  silverSource?: "manual";
+  source?: "sheet" | "manual";
 }
 
 export default function RateWidget({
@@ -15,7 +14,6 @@ export default function RateWidget({
   silver,
   date,
   source,
-  silverSource = "manual",
 }: RateWidgetProps) {
   const formattedDate = new Date(date).toLocaleDateString("en-IN", {
     day: "numeric",
@@ -73,24 +71,10 @@ export default function RateWidget({
       <div className="mt-3 flex items-center justify-center gap-1 text-[10px] text-warm-gray-400">
         <span>
           {source === "manual"
-            ? "Gold rate feed unavailable — showing indicative rate"
-            : "Gold: live rate"}
-          {" · "}
-          {silverSource === "manual" && "Silver: indicative rate"}
+            ? "Rate sheet unavailable — showing indicative rate"
+            : "Rates updated by KTB Jewel Palace"}
           {" • Call for our selling rate"}
         </span>
-        {source === "api" && (
-          <a
-            href="https://drhint.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-warm-gray-300 hover:text-gold-600"
-            aria-label="Gold rate data via DrHint"
-            title="Gold rate data via DrHint"
-          >
-            ⓘ
-          </a>
-        )}
       </div>
     </div>
   );

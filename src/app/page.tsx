@@ -5,12 +5,10 @@ import MobileBottomBar from "@/components/MobileBottomBar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import HeroBanner from "@/components/HeroBanner";
 import TrustStrip from "@/components/TrustStrip";
-import RateWidget from "@/components/RateWidget";
 import SectionHeading from "@/components/SectionHeading";
 import CategoryTile from "@/components/CategoryTile";
 import TestimonialCard from "@/components/TestimonialCard";
 import { PLACEHOLDER_IMAGES } from "@/lib/constants";
-import { fetchGoldRate } from "@/lib/gold-rate";
 
 // Demo data
 const DEMO_BANNERS = [
@@ -55,9 +53,7 @@ const DEMO_TESTIMONIALS = [
   { name: "Venkatesh Gowda", rating: 5, text: "Been a scheme member for 11 months and just collected my gold. The bonus they give is genuinely good value. No hidden charges. Staff explains everything clearly. Trustworthy shop.", date: "2024-12-01", isVerified: true },
 ];
 
-export default async function HomePage() {
-  const goldRate = await fetchGoldRate();
-
+export default function HomePage() {
   return (
     <>
       <Header />
@@ -69,43 +65,31 @@ export default async function HomePage() {
         {/* Trust Strip */}
         <TrustStrip />
 
-        {/* Gold Rate + Quick Actions */}
+        {/* Welcome + Quick Actions */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-            <div className="lg:col-span-1">
-              <RateWidget
-                gold24k={goldRate.gold24k}
-                gold22k={goldRate.gold22k}
-                silver={goldRate.silver}
-                date={goldRate.date}
-                source={goldRate.source}
-                silverSource={goldRate.silverSource}
-              />
-            </div>
-            <div className="lg:col-span-2 flex flex-col justify-center">
-              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-warm-gray-900 mb-2">
-                Welcome to KTB Jewel Palace
-              </h2>
-              <p className="text-warm-gray-600 text-sm lg:text-base leading-relaxed mb-4">
-                Raichur&apos;s most trusted destination for gold, diamond & silver jewellery.
-                From traditional South Indian temple designs to modern Dubai-style collections — 
-                find your perfect piece with us. BIS Hallmark certified, 4.9★ Google rated, 
-                and serving families since 2020.
-              </p>
-              <div className="flex flex-wrap gap-2.5 sm:gap-3">
-                <Link
-                  href="/collections"
-                  className="inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 bg-gold-600 hover:bg-gold-700 text-white text-xs sm:text-sm font-medium rounded-full transition-colors"
-                >
-                  Browse Collections
-                </Link>
-                <Link
-                  href="/schemes"
-                  className="inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 border border-gold-300 text-gold-700 hover:bg-gold-50 text-xs sm:text-sm font-medium rounded-full transition-colors"
-                >
-                  Gold Savings Schemes
-                </Link>
-              </div>
+          <div className="max-w-3xl">
+            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-warm-gray-900 mb-2">
+              Welcome to KTB Jewel Palace
+            </h2>
+            <p className="text-warm-gray-600 text-sm lg:text-base leading-relaxed mb-4">
+              Raichur&apos;s most trusted destination for gold, diamond & silver jewellery.
+              From traditional South Indian temple designs to modern Dubai-style collections — 
+              find your perfect piece with us. BIS Hallmark certified, 4.9★ Google rated, 
+              and serving families since 2020.
+            </p>
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
+              <Link
+                href="/collections"
+                className="inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 bg-gold-600 hover:bg-gold-700 text-white text-xs sm:text-sm font-medium rounded-full transition-colors"
+              >
+                Browse Collections
+              </Link>
+              <Link
+                href="/schemes"
+                className="inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 border border-gold-300 text-gold-700 hover:bg-gold-50 text-xs sm:text-sm font-medium rounded-full transition-colors"
+              >
+                Gold Savings Schemes
+              </Link>
             </div>
           </div>
         </section>

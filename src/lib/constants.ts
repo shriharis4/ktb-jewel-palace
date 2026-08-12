@@ -40,7 +40,6 @@ export const NAVIGATION_LINKS = [
   { label: "Gold Schemes", href: "/schemes" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "Track Order", href: "/track" },
 ] as const;
 
 export const OCCASIONS = [
@@ -66,14 +65,6 @@ export const TRUST_BADGES = [
   { title: "Established Trust", description: "Your family jeweller in Raichur", icon: "award" },
   { title: "Buyback & Exchange", description: "Fair value, no questions asked", icon: "refresh-cw" },
   { title: "Gold Savings Schemes", description: "Flexible monthly savings plans", icon: "piggy-bank" },
-] as const;
-
-export const ORDER_STATUSES = [
-  { key: "received", label: "Order Received", description: "We have received your order/item" },
-  { key: "in-progress", label: "In Progress", description: "Craftsmen are working on your piece" },
-  { key: "quality-check", label: "Quality Check", description: "Undergoing final quality inspection" },
-  { key: "ready", label: "Ready for Pickup", description: "Your piece is ready! Visit us to collect" },
-  { key: "delivered", label: "Delivered", description: "Successfully delivered to you" },
 ] as const;
 
 export const PLACEHOLDER_IMAGES = {
